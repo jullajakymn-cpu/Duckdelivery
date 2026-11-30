@@ -891,6 +891,58 @@
       white-space: nowrap;
     }
 
+    /* Safety Highlights (3-column trust cards) */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .safety-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .safety-card {
+      background: linear-gradient(155deg, rgba(255, 184, 0, 0.06) 0%, var(--bg-card) 65%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .safety-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .safety-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 184, 0, 0.14);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-yellow);
+      display: grid;
+      place-items: center;
+    }
+
+    .safety-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.04rem;
+    }
+
+    .safety-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
     /* ==========================================================================
        8. Comparison: แบบเหมา vs แบบฝาก
        ========================================================================== */
@@ -1273,57 +1325,47 @@
       text-align: left;
     }
 
-    .reviews-edge-btn {
-      position: absolute;
-      top: calc(50% - 14px);
-      transform: translateY(-50%);
-      z-index: 6;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(11, 13, 23, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 184, 0, 0.42);
-      color: var(--accent-yellow);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .reviews-edge-btn.prev { left: 8px; }
-    .reviews-edge-btn.next { right: 8px; }
-
-    .reviews-edge-btn:hover {
-      background: var(--accent-gradient);
-      color: #11131f;
-      box-shadow: var(--glow-orange);
-      transform: translateY(-50%) scale(1.06);
-    }
-
-    .reviews-edge-btn:active {
-      transform: translateY(-50%) scale(0.95);
-    }
-
-    .reviews-glow-bar {
+    .reviews-scrollbar {
       position: relative;
-      width: min(260px, 60%);
-      height: 3px;
-      margin: 14px auto 0;
+      width: min(440px, 86%);
+      height: 10px;
+      margin: 18px auto 0;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
+      border: 1px solid rgba(255, 184, 0, 0.22);
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
     }
 
-    .reviews-glow-fill {
-      height: 100%;
-      width: 38%;
+    @media (min-width: 768px) {
+      .reviews-scrollbar {
+        height: 12px;
+      }
+    }
+
+    .reviews-thumb {
+      position: absolute;
+      top: -2px;
+      left: 0;
+      height: calc(100% + 4px);
+      width: 32%;
       border-radius: 999px;
       background: var(--accent-gradient);
-      box-shadow: 0 0 12px rgba(255, 184, 0, 0.65);
-      transform: translateX(0);
-      will-change: transform;
+      box-shadow: 0 0 14px rgba(255, 184, 0, 0.65);
+      cursor: grab;
+      will-change: left;
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .reviews-scrollbar:hover .reviews-thumb,
+    .reviews-scrollbar.dragging .reviews-thumb {
+      box-shadow: 0 0 20px rgba(255, 184, 0, 0.9);
+      transform: scaleY(1.12);
+    }
+
+    .reviews-scrollbar.dragging .reviews-thumb {
+      cursor: grabbing;
     }
 
     /* ==========================================================================
@@ -1811,7 +1853,7 @@
             </a>
             <a href="https://line.me/ti/p/~mary0638534843" target="_blank" rel="noopener noreferrer" class="btn btn-line" data-line-link>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              ทัก LINE
+              เช็กคิว / ทัก LINE ฟรี
             </a>
             <a href="https://www.facebook.com/profile.php?id=61560273683920" target="_blank" rel="noopener noreferrer" class="btn btn-fb" data-fb-link>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
@@ -1881,6 +1923,45 @@
 
         <div class="services-grid" id="services-container">
           <!-- Rendered by JS from SITE_CONFIG.services -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4.5 Safety & Care Highlights (จุดเด่นเรื่องความปลอดภัย)
+         ====================================================================== -->
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">🛡️ มาตรฐานการดูแลงาน</span>
+          <h2 class="section-title">จุดเด่นเรื่องความปลอดภัย</h2>
+          <p class="section-subtitle">ดูแลรถและสิ่งของของคุณเหมือนของเราเองในทุกขั้นตอน</p>
+        </div>
+
+        <div class="safety-grid reveal">
+          <article class="safety-card">
+            <div class="safety-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="safety-title">ห่อแรปกันรอยรอบคัน / เฟอร์นิเจอร์</h3>
+            <p class="safety-desc">ห่อฟิล์มกันรอยและจัดเรียงรัดสายอย่างแน่นหนาก่อนขึ้นรถ ลดความเสี่ยงรอยขีดข่วนระหว่างเดินทาง</p>
+          </article>
+
+          <article class="safety-card">
+            <div class="safety-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3 class="safety-title">รถสี่ล้อกระบะตู้ทึบ กันแดดกันฝน</h3>
+            <p class="safety-desc">ขนส่งด้วยรถกระบะตู้ทึบปิดมิดชิด ป้องกันแดด ฝน และฝุ่นละอองตลอดเส้นทางทั่วประเทศ</p>
+          </article>
+
+          <article class="safety-card">
+            <div class="safety-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3 class="safety-title">ถ่ายรูปส่งมอบพร้อมเอกสารถึงมือ</h3>
+            <p class="safety-desc">มีทีมงานสแตนบายรับ-ส่งถึงหน้าบ้าน ถ่ายภาพอัปเดตส่งมอบพร้อมเอกสารชัดเจน และรองรับเงินปลายทาง</p>
+          </article>
         </div>
       </div>
     </section>
@@ -2006,19 +2087,13 @@
         </div>
 
         <div class="reviews-shell reveal">
-          <button type="button" class="reviews-edge-btn prev" id="reviews-prev" aria-label="เลื่อนรีวิวไปทางซ้าย">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
           <div class="reviews-marquee" id="reviews-marquee" aria-label="ภาพรีวิวลูกค้า">
             <div class="reviews-track" id="reviews-container">
               <!-- Rendered by JS from SITE_CONFIG.reviews -->
             </div>
           </div>
-          <button type="button" class="reviews-edge-btn next" id="reviews-next" aria-label="เลื่อนรีวิวไปทางขวา">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-          <div class="reviews-glow-bar" aria-hidden="true">
-            <div class="reviews-glow-fill" id="reviews-glow-fill"></div>
+          <div class="reviews-scrollbar" id="reviews-scrollbar" role="slider" aria-label="แถบเลื่อนดูรีวิวลูกค้า" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="reviews-thumb" id="reviews-thumb"></div>
           </div>
         </div>
       </div>
@@ -2217,6 +2292,7 @@
           price: "เริ่มต้น 1,800 บาท",
           note: "ขนส่งด้วยรถสี่ล้อกระบะตู้ทึบ ปลอดภัย มิดชิด",
           badge: "รับงาน 24 ชม.",
+          lineMessage: "สวัสดีครับ สนใจเช็กคิวและประเมินราคาขนย้ายบ้าน/คอนโดครับ",
           imageSrc: "images/service-moving.jpg",
           imageAlt: "บริการขนย้ายบ้าน คอนโด หอพัก สำนักงาน ด้วยรถกระบะตู้ทึบ DUCK บริการขนส่ง",
           placeholderLabel: "รูปงานขนย้ายบ้าน / คอนโด"
@@ -2226,6 +2302,7 @@
           price: "เริ่มต้น 1,200 บาท",
           note: "มีทีมงานสแตนบายรอรับรถ ดูแลตลอดเส้นทาง",
           badge: "ยอดนิยม",
+          lineMessage: "สวัสดีครับ สนใจสอบถามราคาขนส่งมอเตอร์ไซค์ครับ",
           imageSrc: "images/service-moto.jpg",
           imageAlt: "บริการขนย้ายมอเตอร์ไซค์และบิ๊กไบค์ข้ามจังหวัด DUCK บริการขนส่ง",
           placeholderLabel: "รูปงานขนย้ายมอเตอร์ไซค์ / บิ๊กไบค์"
@@ -2235,6 +2312,7 @@
           price: "เริ่มต้น 1,300 บาท",
           note: "เลือกได้ทั้งแบบเหมาและแบบฝาก มีบริการเงินปลายทาง",
           badge: "คุ้มสุด",
+          lineMessage: "สวัสดีครับ สนใจสอบถามราคาฝากของข้ามจังหวัดครับ",
           imageSrc: "images/service-parcel.jpg",
           imageAlt: "บริการฝากของข้ามจังหวัด ทั่วประเทศ ด้วยรถกระบะตู้ทึบ DUCK บริการขนส่ง",
           placeholderLabel: "รูปงานฝากของข้ามจังหวัด"
@@ -2359,7 +2437,11 @@
     // 3. Render Services Cards
     const servicesContainer = document.getElementById("services-container");
     if (servicesContainer) {
-      servicesContainer.innerHTML = SITE_CONFIG.services.map(s => `
+      servicesContainer.innerHTML = SITE_CONFIG.services.map(s => {
+        const svcLineHref = s.lineMessage
+          ? `${SITE_CONFIG.lineUrl}?text=${encodeURIComponent(s.lineMessage)}`
+          : SITE_CONFIG.lineUrl;
+        return `
         <article class="card reveal">
           <div class="media-slot service-media">
             ${s.badge ? `<span class="service-badge">${s.badge}</span>` : ""}
@@ -2374,11 +2456,12 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 โทร
               </a>
-              <a href="${SITE_CONFIG.lineUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">สอบถามทาง LINE</a>
+              <a href="${svcLineHref}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">เช็กคิว / ประเมินราคาฟรี</a>
             </div>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     // 4. Render Gallery + Lightbox
@@ -2419,12 +2502,11 @@
       if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
     });
 
-    // 5. Render Reviews Carousel (Bug-free rAF Infinite Marquee + Edge Buttons + Drag + Lightbox)
+    // 5. Render Reviews Carousel (Infinite Marquee + Interactive Scrollbar Track + Touch Swipe + Lightbox)
     const reviewsContainer = document.getElementById("reviews-container");
     const reviewsMarquee = document.getElementById("reviews-marquee");
-    const reviewsGlowFill = document.getElementById("reviews-glow-fill");
-    const reviewsPrev = document.getElementById("reviews-prev");
-    const reviewsNext = document.getElementById("reviews-next");
+    const reviewsScrollbar = document.getElementById("reviews-scrollbar");
+    const reviewsThumb = document.getElementById("reviews-thumb");
     if (reviewsContainer && reviewsMarquee) {
       const renderReviewItem = (r, idx) => `
         <button type="button" class="review-card" data-review-idx="${idx}" aria-label="ดู${r.label}">
@@ -2440,19 +2522,31 @@
 
       let reviewHovered = false;
       let pauseUntil = 0;
-      let isDragging = false;
+      let isDraggingCards = false;
+      let isDraggingBar = false;
       let didDrag = false;
       let startX = 0;
       let startScroll = 0;
+
+      const syncThumb = () => {
+        if (!reviewsThumb || !reviewsScrollbar) return;
+        const half = reviewsContainer.scrollWidth / 2;
+        if (half <= 0) return;
+        const pct = (reviewsMarquee.scrollLeft % half) / half;
+        reviewsThumb.style.left = (pct * 68).toFixed(2) + "%";
+        reviewsScrollbar.setAttribute("aria-valuenow", String(Math.round(pct * 100)));
+      };
 
       reviewsMarquee.addEventListener("mouseenter", () => { reviewHovered = true; });
       reviewsMarquee.addEventListener("mouseleave", () => { reviewHovered = false; });
       reviewsMarquee.addEventListener("touchstart", () => { pauseUntil = performance.now() + 2500; }, { passive: true });
       reviewsMarquee.addEventListener("touchend", () => { pauseUntil = performance.now() + 1400; }, { passive: true });
+      reviewsMarquee.addEventListener("scroll", syncThumb, { passive: true });
 
+      // Drag cards directly with mouse
       reviewsMarquee.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "touch") return;
-        isDragging = true;
+        isDraggingCards = true;
         didDrag = false;
         startX = e.clientX;
         startScroll = reviewsMarquee.scrollLeft;
@@ -2460,8 +2554,31 @@
         reviewsMarquee.classList.add("dragging");
       });
 
+      // Drag or click the bottom scrollbar track
+      const scrubBar = (clientX) => {
+        if (!reviewsScrollbar) return;
+        const rect = reviewsScrollbar.getBoundingClientRect();
+        const half = reviewsContainer.scrollWidth / 2;
+        if (half <= 0 || rect.width <= 0) return;
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        reviewsMarquee.scrollLeft = ratio * (half - 1);
+        syncThumb();
+      };
+
+      reviewsScrollbar?.addEventListener("pointerdown", (e) => {
+        isDraggingBar = true;
+        pauseUntil = performance.now() + 2500;
+        reviewsScrollbar.classList.add("dragging");
+        scrubBar(e.clientX);
+      });
+
       window.addEventListener("pointermove", (e) => {
-        if (!isDragging) return;
+        if (isDraggingBar) {
+          pauseUntil = performance.now() + 2000;
+          scrubBar(e.clientX);
+          return;
+        }
+        if (!isDraggingCards) return;
         const dx = e.clientX - startX;
         if (Math.abs(dx) > 6) didDrag = true;
         const half = reviewsContainer.scrollWidth / 2;
@@ -2474,11 +2591,17 @@
       });
 
       window.addEventListener("pointerup", () => {
-        if (!isDragging) return;
-        isDragging = false;
-        pauseUntil = performance.now() + 1200;
-        reviewsMarquee.classList.remove("dragging");
-        setTimeout(() => { didDrag = false; }, 50);
+        if (isDraggingBar) {
+          isDraggingBar = false;
+          pauseUntil = performance.now() + 1400;
+          reviewsScrollbar?.classList.remove("dragging");
+        }
+        if (isDraggingCards) {
+          isDraggingCards = false;
+          pauseUntil = performance.now() + 1200;
+          reviewsMarquee.classList.remove("dragging");
+          setTimeout(() => { didDrag = false; }, 50);
+        }
       });
 
       reviewsContainer.addEventListener("click", (e) => {
@@ -2492,19 +2615,6 @@
         document.body.style.overflow = "hidden";
       });
 
-      const nudge = (dir) => {
-        const half = reviewsContainer.scrollWidth / 2;
-        pauseUntil = performance.now() + 1600;
-        if (dir < 0 && reviewsMarquee.scrollLeft < 280 && half > 0) {
-          reviewsMarquee.scrollLeft += half;
-        } else if (dir > 0 && half > 0 && reviewsMarquee.scrollLeft >= half) {
-          reviewsMarquee.scrollLeft -= half;
-        }
-        reviewsMarquee.scrollBy({ left: dir * 260, behavior: "smooth" });
-      };
-      reviewsPrev?.addEventListener("click", () => nudge(-1));
-      reviewsNext?.addEventListener("click", () => nudge(1));
-
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         let lastTs = 0;
         const stepMarquee = (ts) => {
@@ -2512,15 +2622,11 @@
           const dt = Math.min(64, ts - lastTs);
           lastTs = ts;
           const half = reviewsContainer.scrollWidth / 2;
-          if (!reviewHovered && !isDragging && ts > pauseUntil && !document.hidden && half > 0) {
-            reviewsMarquee.scrollLeft += dt * 0.045;
+          if (!reviewHovered && !isDraggingCards && !isDraggingBar && ts > pauseUntil && !document.hidden && half > 0) {
+            reviewsMarquee.scrollLeft += dt * 0.042;
             if (reviewsMarquee.scrollLeft >= half) {
               reviewsMarquee.scrollLeft -= half;
             }
-          }
-          if (reviewsGlowFill && half > 0) {
-            const pct = (reviewsMarquee.scrollLeft % half) / half;
-            reviewsGlowFill.style.transform = `translateX(${(pct * 163).toFixed(1)}%)`;
           }
           requestAnimationFrame(stepMarquee);
         };
