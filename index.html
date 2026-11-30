@@ -1177,8 +1177,14 @@
       -ms-overflow-style: none;
       width: 100%;
       padding-block: 6px 10px;
+      cursor: grab;
+      user-select: none;
       -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
       mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+
+    .reviews-marquee.dragging {
+      cursor: grabbing;
     }
 
     .reviews-marquee::-webkit-scrollbar {
@@ -2388,7 +2394,42 @@
       const itemsHTML = SITE_CONFIG.reviews.map((r, i) => renderReviewItem(r, i)).join("");
       reviewsContainer.innerHTML = itemsHTML + itemsHTML;
 
+      let isDragging = false;
+      let didDrag = false;
+      let startX = 0;
+      let startScroll = 0;
+
+      reviewsMarquee.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") return;
+        isDragging = true;
+        didDrag = false;
+        startX = e.clientX;
+        startScroll = reviewsMarquee.scrollLeft;
+        reviewsMarquee.classList.add("dragging");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 6) didDrag = true;
+        const half = reviewsContainer.scrollWidth / 2;
+        let next = startScroll - dx;
+        if (half > 0) {
+          if (next < 0) next += half;
+          if (next >= half) next -= half;
+        }
+        reviewsMarquee.scrollLeft = next;
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        reviewsMarquee.classList.remove("dragging");
+        setTimeout(() => { didDrag = false; }, 50);
+      });
+
       reviewsContainer.addEventListener("click", (e) => {
+        if (didDrag) return;
         const card = e.target.closest("[data-review-idx]");
         if (!card) return;
         const item = SITE_CONFIG.reviews[Number(card.dataset.reviewIdx)];
