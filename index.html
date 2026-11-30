@@ -16,7 +16,7 @@
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
   <link rel="icon" type="image/jpeg" href="images/duck-logo.jpg" />
   <link rel="apple-touch-icon" href="images/duck-logo.jpg" />
-  <link rel="preload" as="image" href="images/duck-hero-sm.jpg" imagesrcset="images/duck-hero-sm.jpg 420w, images/duck-hero.jpg 960w" imagesizes="(max-width: 767px) 300px, 480px" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/duck-hero-sm.jpg" imagesrcset="images/duck-hero-sm.jpg 360w, images/duck-hero.jpg 960w" imagesizes="(max-width: 767px) 300px, 480px" fetchpriority="high" />
 
   <!-- Open Graph / Social Share -->
   <meta property="og:type" content="website" />
@@ -33,10 +33,11 @@
   <meta name="twitter:description" content="รถสี่ล้อกระบะตู้ทึบ ขนย้ายบ้าน คอนโด มอเตอร์ไซค์ บิ๊กไบค์ ฝากของข้ามจังหวัด เงินปลายทาง ปรึกษาฟรี 24 ชม." />
   <meta name="twitter:image" content="https://duckdelivery.pages.dev/images/duck-hero.jpg" />
 
-  <!-- Google Fonts: Anuphan (Headings) & IBM Plex Sans Thai (Body) -->
+  <!-- Google Fonts: Anuphan (Headings) & IBM Plex Sans Thai (Body) - Non-blocking + display=optional (0 CLS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=optional" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=optional" /></noscript>
 
   <!-- JSON-LD Structured Data (เฉพาะข้อมูลที่กำหนด) -->
   <script type="application/ld+json">
@@ -1850,7 +1851,7 @@
 
         <div class="hero-visual">
           <div class="media-slot" id="hero-logo-slot">
-            <img class="hero-slide active" src="images/duck-hero-sm.jpg" srcset="images/duck-hero-sm.jpg 420w, images/duck-hero.jpg 960w" sizes="(max-width: 767px) 300px, 480px" width="420" height="420" alt="โลโก้มาสคอตเป็ด DUCK บริการขนส่ง" loading="eager" fetchpriority="high" decoding="sync" />
+            <img class="hero-slide active" src="images/duck-hero-sm.jpg" srcset="images/duck-hero-sm.jpg 360w, images/duck-hero.jpg 960w" sizes="(max-width: 767px) 300px, 480px" width="360" height="360" alt="โลโก้มาสคอตเป็ด DUCK บริการขนส่ง" loading="eager" fetchpriority="high" decoding="sync" />
           </div>
           <div class="hero-dots" id="hero-dots" aria-label="ตัวเลือกรูปภาพ"></div>
         </div>
