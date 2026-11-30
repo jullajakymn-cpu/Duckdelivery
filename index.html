@@ -1264,39 +1264,24 @@
       text-align: left;
     }
 
-    .reviews-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 14px;
+    .reviews-glow-bar {
+      position: relative;
+      width: min(260px, 60%);
+      height: 3px;
+      margin: 14px auto 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
     }
 
-    .reviews-nav-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-accent);
-      color: var(--accent-yellow);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      line-height: 1;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .reviews-nav-btn:hover {
+    .reviews-glow-fill {
+      height: 100%;
+      width: 38%;
+      border-radius: 999px;
       background: var(--accent-gradient);
-      color: #11131f;
-      transform: translateY(-2px);
-      box-shadow: var(--glow-orange);
-    }
-
-    .reviews-hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      box-shadow: 0 0 12px rgba(255, 184, 0, 0.65);
+      transform: translateX(0);
+      will-change: transform;
     }
 
     /* ==========================================================================
@@ -1984,10 +1969,8 @@
               <!-- Rendered by JS from SITE_CONFIG.reviews -->
             </div>
           </div>
-          <div class="reviews-controls">
-            <button type="button" class="reviews-nav-btn" id="reviews-prev" aria-label="เลื่อนรีวิวไปทางซ้าย">‹</button>
-            <span class="reviews-hint">กดที่รูปเพื่อดูภาพใหญ่ • ปัดหรือกดปุ่มเพื่อเลื่อน</span>
-            <button type="button" class="reviews-nav-btn" id="reviews-next" aria-label="เลื่อนรีวิวไปทางขวา">›</button>
+          <div class="reviews-glow-bar" aria-hidden="true">
+            <div class="reviews-glow-fill" id="reviews-glow-fill"></div>
           </div>
         </div>
       </div>
@@ -2388,11 +2371,10 @@
       if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
     });
 
-    // 5. Render Reviews Carousel (Smooth rAF Infinite Marquee + Prev/Next + Lightbox)
+    // 5. Render Reviews Carousel (Smooth rAF Infinite Marquee + Glow Bar + Lightbox)
     const reviewsContainer = document.getElementById("reviews-container");
     const reviewsMarquee = document.getElementById("reviews-marquee");
-    const reviewsPrev = document.getElementById("reviews-prev");
-    const reviewsNext = document.getElementById("reviews-next");
+    const reviewsGlowFill = document.getElementById("reviews-glow-fill");
     if (reviewsContainer && reviewsMarquee) {
       const renderReviewItem = (r, idx) => `
         <button type="button" class="review-card" data-review-idx="${idx}" aria-label="ดู${r.label}">
@@ -2422,30 +2404,22 @@
       reviewsMarquee.addEventListener("touchstart", () => { reviewPaused = true; }, { passive: true });
       reviewsMarquee.addEventListener("touchend", () => { setTimeout(() => { reviewPaused = false; }, 1200); }, { passive: true });
 
-      const nudge = (dir) => {
-        const half = reviewsContainer.scrollWidth / 2;
-        if (dir < 0 && reviewsMarquee.scrollLeft < 260 && half > 0) {
-          reviewsMarquee.scrollLeft += half;
-        }
-        reviewsMarquee.scrollBy({ left: dir * 265, behavior: "smooth" });
-      };
-      reviewsPrev?.addEventListener("click", () => nudge(-1));
-      reviewsNext?.addEventListener("click", () => nudge(1));
-
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         let lastTs = 0;
         const stepMarquee = (ts) => {
           if (!lastTs) lastTs = ts;
           const dt = ts - lastTs;
           lastTs = ts;
-          if (!reviewPaused && !document.hidden) {
-            const half = reviewsContainer.scrollWidth / 2;
-            if (half > 0) {
-              reviewsMarquee.scrollLeft += dt * 0.045;
-              if (reviewsMarquee.scrollLeft >= half) {
-                reviewsMarquee.scrollLeft -= half;
-              }
+          const half = reviewsContainer.scrollWidth / 2;
+          if (!reviewPaused && !document.hidden && half > 0) {
+            reviewsMarquee.scrollLeft += dt * 0.048;
+            if (reviewsMarquee.scrollLeft >= half) {
+              reviewsMarquee.scrollLeft -= half;
             }
+          }
+          if (reviewsGlowFill && half > 0) {
+            const pct = (reviewsMarquee.scrollLeft % half) / half;
+            reviewsGlowFill.style.transform = `translateX(${(pct * 163).toFixed(1)}%)`;
           }
           requestAnimationFrame(stepMarquee);
         };
