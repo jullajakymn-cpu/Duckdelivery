@@ -1165,48 +1165,57 @@
     }
 
     /* ==========================================================================
-       11. Reviews Carousel (Infinite Marquee)
+       11. Reviews Carousel (Themed Infinite Marquee + Interactive Controls)
        ========================================================================== */
+    .reviews-shell {
+      position: relative;
+    }
+
     .reviews-marquee {
-      overflow: hidden;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       width: 100%;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      padding-block: 6px 10px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+
+    .reviews-marquee::-webkit-scrollbar {
+      display: none;
     }
 
     .reviews-track {
       display: flex;
       gap: 16px;
       width: max-content;
-      animation: reviews-scroll 28s linear infinite;
-      will-change: transform;
-    }
-
-    .reviews-marquee:hover .reviews-track,
-    .reviews-marquee:active .reviews-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes reviews-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
     }
 
     .review-card {
-      flex: 0 0 230px;
+      position: relative;
+      flex: 0 0 220px;
       aspect-ratio: 3 / 4;
       border-radius: var(--radius-md);
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(255, 184, 0, 0.22);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-yellow);
+      box-shadow: 0 12px 30px rgba(255, 138, 0, 0.24);
     }
 
     @media (min-width: 768px) {
       .review-card {
-        flex: 0 0 250px;
+        flex: 0 0 245px;
       }
     }
 
@@ -1214,6 +1223,80 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .review-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .review-overlay {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 28px 12px 10px;
+      background: linear-gradient(to top, rgba(11, 13, 23, 0.94) 0%, rgba(11, 13, 23, 0.55) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .review-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 184, 0, 0.16);
+      border: 1px solid rgba(255, 184, 0, 0.4);
+      color: var(--accent-yellow);
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .review-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: left;
+    }
+
+    .reviews-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .reviews-nav-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-yellow);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .reviews-nav-btn:hover {
+      background: var(--accent-gradient);
+      color: #11131f;
+      transform: translateY(-2px);
+      box-shadow: var(--glow-orange);
+    }
+
+    .reviews-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     /* ==========================================================================
@@ -1957,9 +2040,16 @@
           <p class="section-subtitle">เลื่อนดูภาพรีวิวจากลูกค้าจริง</p>
         </div>
 
-        <div class="reviews-marquee reveal" aria-label="ภาพรีวิวลูกค้า">
-          <div class="reviews-track" id="reviews-container">
-            <!-- Rendered by JS from SITE_CONFIG.reviews -->
+        <div class="reviews-shell reveal">
+          <div class="reviews-marquee" id="reviews-marquee" aria-label="ภาพรีวิวลูกค้า">
+            <div class="reviews-track" id="reviews-container">
+              <!-- Rendered by JS from SITE_CONFIG.reviews -->
+            </div>
+          </div>
+          <div class="reviews-controls">
+            <button type="button" class="reviews-nav-btn" id="reviews-prev" aria-label="เลื่อนรีวิวไปทางซ้าย">‹</button>
+            <span class="reviews-hint">กดที่รูปเพื่อดูภาพใหญ่ • ปัดหรือกดปุ่มเพื่อเลื่อน</span>
+            <button type="button" class="reviews-nav-btn" id="reviews-next" aria-label="เลื่อนรีวิวไปทางขวา">›</button>
           </div>
         </div>
       </div>
@@ -2378,16 +2468,69 @@
       if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
     });
 
-    // 5. Render Reviews Carousel (Infinite Marquee: duplicated items for seamless loop)
+    // 5. Render Reviews Carousel (Smooth rAF Infinite Marquee + Prev/Next + Lightbox)
     const reviewsContainer = document.getElementById("reviews-container");
-    if (reviewsContainer) {
-      const renderReviewItem = (r) => `
-        <div class="review-card">
+    const reviewsMarquee = document.getElementById("reviews-marquee");
+    const reviewsPrev = document.getElementById("reviews-prev");
+    const reviewsNext = document.getElementById("reviews-next");
+    if (reviewsContainer && reviewsMarquee) {
+      const renderReviewItem = (r, idx) => `
+        <button type="button" class="review-card" data-review-idx="${idx}" aria-label="ดู${r.label}">
           ${createMediaHTML(r.src, r.alt, r.label)}
-        </div>
+          <div class="review-overlay">
+            <span class="review-tag">⚡ ส่งมอบจริง</span>
+            <span class="review-label">${r.label}</span>
+          </div>
+        </button>
       `;
-      const itemsHTML = SITE_CONFIG.reviews.map(renderReviewItem).join("");
+      const itemsHTML = SITE_CONFIG.reviews.map((r, i) => renderReviewItem(r, i)).join("");
       reviewsContainer.innerHTML = itemsHTML + itemsHTML;
+
+      reviewsContainer.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-review-idx]");
+        if (!card) return;
+        const item = SITE_CONFIG.reviews[Number(card.dataset.reviewIdx)];
+        lightboxMedia.innerHTML = createMediaHTML(item.src, item.alt, item.label);
+        lightboxCaption.textContent = item.label;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+
+      let reviewPaused = false;
+      reviewsMarquee.addEventListener("mouseenter", () => { reviewPaused = true; });
+      reviewsMarquee.addEventListener("mouseleave", () => { reviewPaused = false; });
+      reviewsMarquee.addEventListener("touchstart", () => { reviewPaused = true; }, { passive: true });
+      reviewsMarquee.addEventListener("touchend", () => { setTimeout(() => { reviewPaused = false; }, 1200); }, { passive: true });
+
+      const nudge = (dir) => {
+        const half = reviewsContainer.scrollWidth / 2;
+        if (dir < 0 && reviewsMarquee.scrollLeft < 260 && half > 0) {
+          reviewsMarquee.scrollLeft += half;
+        }
+        reviewsMarquee.scrollBy({ left: dir * 265, behavior: "smooth" });
+      };
+      reviewsPrev?.addEventListener("click", () => nudge(-1));
+      reviewsNext?.addEventListener("click", () => nudge(1));
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let lastTs = 0;
+        const stepMarquee = (ts) => {
+          if (!lastTs) lastTs = ts;
+          const dt = ts - lastTs;
+          lastTs = ts;
+          if (!reviewPaused && !document.hidden) {
+            const half = reviewsContainer.scrollWidth / 2;
+            if (half > 0) {
+              reviewsMarquee.scrollLeft += dt * 0.045;
+              if (reviewsMarquee.scrollLeft >= half) {
+                reviewsMarquee.scrollLeft -= half;
+              }
+            }
+          }
+          requestAnimationFrame(stepMarquee);
+        };
+        requestAnimationFrame(stepMarquee);
+      }
     }
 
     // 5.5 Sticky Messenger Chatbox Toggle
