@@ -16,7 +16,7 @@
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
   <link rel="icon" type="image/jpeg" href="images/duck-logo.jpg" />
   <link rel="apple-touch-icon" href="images/duck-logo.jpg" />
-  <link rel="preload" as="image" href="images/duck-hero-sm.jpg" imagesrcset="images/duck-hero-sm.jpg 560w, images/duck-hero.jpg 960w" imagesizes="(max-width: 767px) 300px, 480px" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/duck-hero-sm.jpg" imagesrcset="images/duck-hero-sm.jpg 420w, images/duck-hero.jpg 960w" imagesizes="(max-width: 767px) 300px, 480px" fetchpriority="high" />
 
   <!-- Open Graph / Social Share -->
   <meta property="og:type" content="website" />
@@ -33,11 +33,10 @@
   <meta name="twitter:description" content="รถสี่ล้อกระบะตู้ทึบ ขนย้ายบ้าน คอนโด มอเตอร์ไซค์ บิ๊กไบค์ ฝากของข้ามจังหวัด เงินปลายทาง ปรึกษาฟรี 24 ชม." />
   <meta name="twitter:image" content="https://duckdelivery.pages.dev/images/duck-hero.jpg" />
 
-  <!-- Google Fonts: Anuphan (Headings) & IBM Plex Sans Thai (Body) - Non-blocking -->
+  <!-- Google Fonts: Anuphan (Headings) & IBM Plex Sans Thai (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" />
 
   <!-- JSON-LD Structured Data (เฉพาะข้อมูลที่กำหนด) -->
   <script type="application/ld+json">
@@ -165,8 +164,8 @@
       --accent-yellow: #ffb800;
       --accent-orange: #ff7a00;
       --accent-gradient: linear-gradient(135deg, #ffb800 0%, #ff7a00 100%);
-      --line-green: #06c755;
-      --line-green-hover: #05b34c;
+      --line-green: #008236;
+      --line-green-hover: #006b2c;
 
       --glow-orange: 0 8px 28px rgba(255, 138, 0, 0.28);
       --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -378,14 +377,13 @@
     }
 
     .btn-fb {
-      background-color: #1877f2;
+      background-color: #1466d8;
       color: #ffffff;
-      box-shadow: 0 6px 20px rgba(24, 119, 242, 0.28);
+      box-shadow: 0 6px 20px rgba(20, 102, 216, 0.3);
     }
 
     .btn-fb:hover {
-      background-color: #166fe5;
-      transform: translateY(-2px);
+      background-color: #1158bc;
     }
 
     .btn-outline {
@@ -518,20 +516,6 @@
       70% { opacity: 0.15; transform: scale(1); }
     }
 
-    .hero-content > * {
-      animation: hero-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .hero-content > *:nth-child(1) { animation-delay: 0.04s; }
-    .hero-content > *:nth-child(2) { animation-delay: 0.10s; }
-    .hero-content > *:nth-child(3) { animation-delay: 0.16s; }
-    .hero-content > *:nth-child(4) { animation-delay: 0.22s; }
-    .hero-content > *:nth-child(5) { animation-delay: 0.28s; }
-
-    @keyframes hero-in {
-      from { transform: translateY(8px); }
-      to { transform: translateY(0); }
-    }
-
     .hero-storm-bg svg {
       width: 100%;
       height: 100%;
@@ -654,8 +638,10 @@
     .hero-dots {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 8px;
       margin-top: 12px;
+      min-height: 16px;
     }
 
     .hero-dot {
@@ -1567,7 +1553,7 @@
     }
 
     .chatbox-head {
-      background: linear-gradient(135deg, #0084ff 0%, #0066cc 100%);
+      background: linear-gradient(135deg, #0068d6 0%, #004ea8 100%);
       color: #ffffff;
       padding: 14px 16px;
       display: flex;
@@ -1622,12 +1608,12 @@
       min-height: 46px;
       padding: 10px 16px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, #0084ff 0%, #0066cc 100%);
+      background: linear-gradient(135deg, #0068d6 0%, #004ea8 100%);
       color: #ffffff;
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: 0.88rem;
-      box-shadow: 0 8px 24px rgba(0, 132, 255, 0.38);
+      box-shadow: 0 8px 24px rgba(0, 104, 214, 0.42);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -1810,7 +1796,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="DUCK บริการขนส่ง หน้าแรก">
         <span class="brand-badge">
-          <img src="images/duck-logo.jpg" alt="โลโก้ DUCK บริการขนส่ง" />
+          <img src="images/duck-logo.jpg" alt="โลโก้ DUCK บริการขนส่ง" width="68" height="54" decoding="async" />
         </span>
         <span class="brand-text">
           <span class="brand-name">DUCK บริการขนส่ง</span>
@@ -1864,7 +1850,7 @@
 
         <div class="hero-visual">
           <div class="media-slot" id="hero-logo-slot">
-            <!-- JS จะใส่รูปจริงจาก SITE_CONFIG.images.heroMascot และสุ่มรูปในเว็บเลื่อนอัตโนมัติ -->
+            <img class="hero-slide active" src="images/duck-hero-sm.jpg" srcset="images/duck-hero-sm.jpg 420w, images/duck-hero.jpg 960w" sizes="(max-width: 767px) 300px, 480px" width="420" height="420" alt="โลโก้มาสคอตเป็ด DUCK บริการขนส่ง" loading="eager" fetchpriority="high" decoding="sync" />
           </div>
           <div class="hero-dots" id="hero-dots" aria-label="ตัวเลือกรูปภาพ"></div>
         </div>
@@ -2392,10 +2378,19 @@
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
 
-      const slides = [{ src: m.src, alt: m.alt, srcset: "images/duck-hero-sm.jpg 560w, images/duck-hero.jpg 960w", sizes: "(max-width: 767px) 300px, 480px" }, ...pool.slice(0, 4)];
-      heroSlot.innerHTML = slides.map((s, idx) =>
-        `<img class="hero-slide${idx === 0 ? " active" : ""}" src="${s.src}" ${s.srcset ? `srcset="${s.srcset}" sizes="${s.sizes}"` : ""} alt="${s.alt}" loading="eager" ${idx === 0 ? 'fetchpriority="high"' : ""} decoding="async" />`
-      ).join("");
+      const extraSlides = pool.slice(0, 4);
+      const frag = document.createDocumentFragment();
+      extraSlides.forEach(s => {
+        const img = document.createElement("img");
+        img.className = "hero-slide";
+        img.src = s.src;
+        img.alt = s.alt;
+        img.loading = "lazy";
+        img.decoding = "async";
+        frag.appendChild(img);
+      });
+      heroSlot.appendChild(frag);
+      const slides = [{ src: m.src, alt: m.alt }, ...extraSlides];
 
       const slideEls = heroSlot.querySelectorAll(".hero-slide");
       let dotEls = [];
