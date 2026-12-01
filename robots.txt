@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://duckdelivery.pages.dev/sitemap.xml
+Sitemap: https://duckdelivery24.com/sitemap.xml
