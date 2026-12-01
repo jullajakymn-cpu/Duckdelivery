@@ -16,7 +16,7 @@
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
   <link rel="icon" type="image/webp" href="images/duck-logo.webp" />
   <link rel="apple-touch-icon" href="images/duck-logo.webp" />
-  <link rel="preload" as="image" href="images/duck-hero-sm.webp" imagesrcset="images/duck-hero-sm.webp 320w, images/duck-hero.webp 800w" imagesizes="(max-width: 767px) 300px, 480px" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/avif" href="images/duck-hero-sm.avif" imagesrcset="images/duck-hero-sm.avif 320w, images/duck-hero.avif 800w" imagesizes="(max-width: 767px) 300px, 480px" fetchpriority="high" />
 
   <!-- Open Graph / Social Share -->
   <meta property="og:type" content="website" />
@@ -158,7 +158,10 @@
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="DUCK บริการขนส่ง หน้าแรก">
         <span class="brand-badge">
-          <img src="images/duck-logo.webp" alt="โลโก้ DUCK บริการขนส่ง" width="68" height="54" decoding="async" />
+          <picture>
+            <source type="image/avif" srcset="images/duck-logo.avif" />
+            <img src="images/duck-logo.webp" alt="โลโก้ DUCK บริการขนส่ง" width="68" height="54" decoding="async" />
+          </picture>
         </span>
         <span class="brand-text">
           <span class="brand-name">DUCK บริการขนส่ง</span>
@@ -212,7 +215,10 @@
 
         <div class="hero-visual">
           <div class="media-slot" id="hero-logo-slot">
-            <img class="hero-slide active" src="images/duck-hero-sm.webp" srcset="images/duck-hero-sm.webp 320w, images/duck-hero.webp 800w" sizes="(max-width: 767px) 300px, 480px" width="320" height="320" alt="โลโก้มาสคอตเป็ด DUCK บริการขนส่ง" loading="eager" fetchpriority="high" decoding="sync" />
+            <picture class="hero-slide active">
+              <source type="image/avif" srcset="images/duck-hero-sm.avif 320w, images/duck-hero.avif 800w" sizes="(max-width: 767px) 300px, 480px" />
+              <img src="images/duck-hero-sm.webp" srcset="images/duck-hero-sm.webp 320w, images/duck-hero.webp 800w" sizes="(max-width: 767px) 300px, 480px" width="320" height="320" alt="โลโก้มาสคอตเป็ด DUCK บริการขนส่ง" loading="eager" fetchpriority="high" decoding="sync" />
+            </picture>
           </div>
           <div class="hero-dots" id="hero-dots" aria-label="ตัวเลือกรูปภาพ"></div>
         </div>
@@ -686,10 +692,14 @@
       ]
     };
 
-    // Helper: สร้าง HTML รูปภาพ หรือ Placeholder
+    // Helper: สร้าง HTML รูปภาพ (<picture> AVIF + WebP fallback) หรือ Placeholder
     function createMediaHTML(src, alt, label, hint = "", eager = false) {
       if (src) {
         const attrs = eager ? 'loading="eager" fetchpriority="high" decoding="sync"' : 'loading="lazy" decoding="async"';
+        const avifSrc = src.replace(/\.webp$/i, ".avif");
+        if (avifSrc !== src) {
+          return `<picture style="display:contents"><source type="image/avif" srcset="${avifSrc}" /><img src="${src}" alt="${alt}" width="800" height="800" ${attrs} /></picture>`;
+        }
         return `<img src="${src}" alt="${alt}" width="800" height="800" ${attrs} />`;
       }
       return `
