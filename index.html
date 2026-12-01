@@ -785,16 +785,19 @@
           dotEls.forEach((d, i) => d.classList.toggle("active", i === current));
         };
 
-        let timer = setInterval(() => {
-          if (!document.hidden) goTo((current + 1) % slideEls.length);
-        }, 3000);
+      let timer = null;
+        const startAutoRotate = () => {
+          clearInterval(timer);
+          timer = setInterval(() => {
+            if (!document.hidden) goTo((current + 1) % slideEls.length);
+          }, 3200);
+        };
+        setTimeout(startAutoRotate, 4500);
         dotEls.forEach((dot, idx) => {
           dot.addEventListener("click", () => {
             clearInterval(timer);
             goTo(idx);
-            timer = setInterval(() => {
-              if (!document.hidden) goTo((current + 1) % slideEls.length);
-            }, 3000);
+            startAutoRotate();
           });
         });
       }
